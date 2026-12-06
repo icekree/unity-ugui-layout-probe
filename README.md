@@ -30,6 +30,14 @@ Thin lines show original rectangles; thick lines show ancestor-clipped rectangle
 
 [Release and demo downloads](https://github.com/icekree/unity-ugui-layout-probe/releases) · [Linux CI](https://github.com/icekree/unity-ugui-layout-probe/actions) · [中文说明](README.zh-CN.md) · [Input and report contract](docs/format.md) · [Bounded engineering case](docs/case-study.md) · [Attribution](THIRD_PARTY.md) · [Release fixes](CHANGELOG.md)
 
+## Visual references
+
+- [Editable overflow and clipping diagram (SVG)](examples/recttransform-overflow.svg) shows the same child rectangle before and after clipping to a parent that matches the viewport.
+- [Seven-scene overview (PNG)](examples/overview.png) and [individual demo images and results (ZIP)](https://github.com/icekree/unity-ugui-layout-probe/releases/download/v0.1.1/synthetic-demo.zip) come from the [synthetic JSON fixtures](examples/layouts.json). Run `demo.py` as shown below to regenerate them.
+- [Social preview (PNG)](docs/social-preview.png) has a [rendering script](tools/render_social_preview.py). Run `uv run --python 3.12 --with-requirements requirements.txt python tools/render_social_preview.py` to regenerate it.
+
+The original visuals and fixtures are available under the [MIT license](LICENSE).
+
 ## Run and inspect
 
 [Calculate Unity RectTransform overflow with Python](docs/recttransform-overflow-python.md) walks through a complete input, the 15-pixel overflow / 0.75 outside-area calculation, clipping and UNKNOWN. For reuse without Pillow, run `uv run --python 3.12 python -m examples.reuse_geometry` from this directory; helper signatures remain experimental.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="514" viewBox="0 0 960 514"
+     role="img" aria-labelledby="title description">
+  <title id="title">RectTransform overflow and rectangular parent clipping</title>
+  <desc id="description">A 20 by 20 box straddles the right edge of a 100 by 100 viewport.
+    Its rightmost 15 pixels, or 75 percent of its area, are outside. After clipping to
+    a parent rectangle that matches the viewport, a 5 by 20 strip remains.</desc>
+
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"
+             patternTransform="rotate(45)">
+      <path d="M0 0v7" stroke="#ffc1aa" stroke-width="2"/>
+    </pattern>
+
+    <!-- At 2.4 drawing units per pixel, the viewport spans x=50 to 290,
+         and the child spans x=278 to 326. Both panels use this scale. -->
+    <g id="viewport">
+      <rect x="50" y="64" width="240" height="240" fill="#182b3d"/>
+      <path d="M110 64v240m60-240v240m60-240v240M50 124h240m-240 60h240m-240 60h240"
+            fill="none" stroke="#30465a"/>
+      <rect x="50" y="64" width="240" height="240" fill="none" stroke="#78e1eb" stroke-width="2"/>
+      <g fill="#aabed0" font-size="13" text-anchor="middle">
+        <text x="50" y="324">x = 0</text>
+        <text x="290" y="324">x = 100</text>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="960" height="514" fill="#111b29"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="32" y="49" fill="#f3f7fb" font-size="30" font-weight="700">When a RectTransform crosses the screen edge</text>
+    <text x="32" y="78" fill="#bccbda" font-size="17">100 × 100 viewport · 20 × 20 box centered at (105, 50)</text>
+
+    <g transform="translate(32 105)">
+      <rect width="432" height="371" rx="12" fill="#152333" stroke="#304256"/>
+      <text x="24" y="38" fill="#f3f7fb" font-size="19" font-weight="700">Before clipping</text>
+      <use href="#viewport"/>
+
+      <rect x="278" y="160" width="12" height="48" fill="#61cdb6"/>
+      <rect x="290" y="160" width="36" height="48" fill="#995038"/>
+      <rect x="290" y="160" width="36" height="48" fill="url(#hatch)"/>
+      <rect x="278" y="160" width="48" height="48" fill="none" stroke="#ffc1aa" stroke-width="2"/>
+      <path d="M290 160v48M290 148v-12m36 12v-12m-36 6h36"
+            fill="none" stroke="#ffc1aa" stroke-width="1.5"/>
+      <text x="336" y="147" fill="#ffc1aa" font-size="15" font-weight="600">15 px</text>
+      <text x="24" y="352" fill="#ffc1aa" font-size="16" font-weight="600">15 px beyond the right edge · 75% outside</text>
+    </g>
+
+    <g transform="translate(496 105)">
+      <rect width="432" height="371" rx="12" fill="#152333" stroke="#304256"/>
+      <text x="24" y="38" fill="#f3f7fb" font-size="19" font-weight="700">After rectangular parent clipping</text>
+      <use href="#viewport"/>
+
+      <rect x="278" y="160" width="48" height="48" fill="none" stroke="#bccbda"
+            stroke-width="1.5" stroke-dasharray="5 4"/>
+      <rect x="278" y="160" width="12" height="48" fill="#61cdb6" stroke="#ace9d8" stroke-width="1.5"/>
+      <path d="M290 160v-14l12-12h23" fill="none" stroke="#ace9d8" stroke-width="1.5"/>
+      <text x="333" y="139" fill="#ace9d8" font-size="15" font-weight="600">5 px</text>
+      <text x="24" y="352" fill="#ace9d8" font-size="16" font-weight="600">5 × 20 px remains · 0 px outside after clipping</text>
+    </g>
+
+    <text x="32" y="499" fill="#aabed0" font-size="14">Static geometry · The parent rectangle matches the viewport · icekree / MIT</text>
+  </g>
+</svg>

@@ -13,6 +13,14 @@ uv run --with-requirements requirements.txt python -m unittest discover -s tests
 
 七种原创场景覆盖边界内、确定越界、旋转与镜像、祖先裁剪、显式运行时不确定、默认隐藏和不支持的 Canvas 模式。默认九个节点中八个成功计算、一个 UNKNOWN。越界场景的手算结果为右侧 15 像素、面积比例 0.75。
 
+## 原创视觉素材
+
+- [可编辑的越界与裁剪示意图（SVG）](examples/recttransform-overflow.svg)并排展示同一个矩形在裁剪前后的状态，父容器与视口等大。
+- [七场景总览（PNG）](examples/overview.png)和[分场景图片及结果（ZIP）](https://github.com/icekree/unity-ugui-layout-probe/releases/download/v0.1.1/synthetic-demo.zip)由[原创 JSON 示例](examples/layouts.json)生成。按上方命令运行 `demo.py` 可重新生成。
+- [分享封面（PNG）](docs/social-preview.png)附[渲染脚本](tools/render_social_preview.py)。运行 `uv run --python 3.12 --with-requirements requirements.txt python tools/render_social_preview.py` 可重新生成封面。
+
+原创图和 JSON 示例按 [MIT 许可](LICENSE)提供。
+
 **尚未完成与 Unity 原生运行结果的系统性对照。确定性不等于正确性，静态越界不等于运行时缺陷，UNKNOWN 不表示通过。**程序不导入 IPA/APK 或 Unity 工程，不包含游戏素材、扫描器、Atlas、游戏适配器、补丁或安装工具。
 
 A/B/C 仅对已计算的越界节点分诊：A 为输入声明可见且没有不确定因素，B 有显式不确定因素，C 隐藏、禁用、接近透明或预期行为。C 优先于 B。无越界的节点没有标签。无效几何单列 UNKNOWN；有效且完全裁掉的矩形仍计入成功计算。运行时状态由输入声明，不从脚本推断。
