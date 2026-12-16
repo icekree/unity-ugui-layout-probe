@@ -43,3 +43,7 @@ Unknown nodes include ID, status `UNKNOWN` and reason. Case counts satisfy `tota
 Numbered PNGs and `overview.png` draw synthetic rectangles. Coordinates are fit to each panel for illustration; consult JSON for exact pixels. Built-in fonts and pinned Pillow avoid host-font dependencies. JSON/PNG repeatability is tested only within the same environment.
 
 Reports go to `<--output directory>/<report_id>/`; the CLI prints that actual directory. Different analysis payloads do not mix their images, and same-input repeats reuse their own directory. Unexpected files in an existing report directory are rejected without deleting them. Inputs are checked before and after generation, including after report writing. An output base directory containing the input is rejected. Report directories cannot be symlinks; existing output targets must be regular files with a single link. Symlinks and hard links are rejected before any reports are written. These checks protect ordinary local execution, not concurrent file replacement by another process.
+
+## Offline inspector (v0.2.0)
+
+Open viewer.html directly. Select a scene and click a polygon or node name. Search filters node names in that scene. The report now includes a parent field (string ID or null) for each node. Older reports without this optional field display individual IDs. A missing parent or cycle stops breadcrumb traversal. The built-in scenes are a snapshot of the default report. To test in Chrome with Playwright installed, run demo.py followed by python tools/test_viewer.py.

@@ -1,10 +1,14 @@
 # Unity uGUI Layout Probe
 
+**[Download the offline viewer](https://github.com/icekree/unity-ugui-layout-probe/releases/download/v0.2.0/viewer.html)** · Open viewer.html in your browser. Switch among seven built-in scenes, search nodes and inspect their parent paths. Orange dashes mark original bounds, green outlines show ancestor clipping. Load a generated summary.json locally. No server required.
+
+![Offline layout inspector](examples/inspector.png)
+
 [![Linux geometry and demo CI](https://github.com/icekree/unity-ugui-layout-probe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/icekree/unity-ugui-layout-probe/actions/workflows/ci.yml)
 
 Experimental Python geometry helpers for Unity uGUI layouts, with synthetic JSON/PNG demos, explicit unknowns, and a bounded case study.
 
-**Frozen research snapshot · experimental v0.1.1.** For developers who want to inspect an explicitly supplied RectTransform hierarchy, understand static overflow calculations, or reuse a small geometry reference. No game, IPA/APK, Unity installation, or Unity project is required.
+**Experimental v0.2.0.** For developers who want to inspect an explicitly supplied RectTransform hierarchy, understand static overflow calculations, or reuse a small geometry reference. No game, IPA/APK, Unity installation, or Unity project is required.
 
 Created by [icekree](https://github.com/icekree). Standard layout and clipping formulas are established work; this project contributes its implementation, explicit failure handling, original examples and verification.
 
@@ -78,6 +82,6 @@ This is a finite portfolio artifact, not a maintained general parsing platform. 
 
 ## Credit and citation
 
-If you borrow code, retain the MIT copyright and license notice. Acknowledgment is appreciated, not an additional license condition. GitHub's **Cite this repository** entry uses [CITATION.cff](CITATION.cff) for the frozen v0.1.1 software release; cite your actual tag or commit if using another revision. The tutorial, reuse example and share materials were added later on `main` without changing that release's code or attachments.
+If you borrow code, retain the MIT copyright and license notice. Acknowledgment is appreciated, not an additional license condition. GitHub's **Cite this repository** entry uses [CITATION.cff](CITATION.cff) for the v0.2.0 software release; cite your actual tag or commit if using another revision.
 
 Use the [feedback form](https://github.com/icekree/unity-ugui-layout-probe/issues/new?template=feedback.yml) to share a minimal original counterexample, a concrete borrowed function or a public citation. [Prepared English/Chinese sharing copy and portfolio text](docs/share.md) are available for accurate presentation.

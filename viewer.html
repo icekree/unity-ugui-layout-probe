@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Layout Probe · uGUI inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#0b121b;color:#edf4fc;font:15px/1.5 system-ui;margin:0}
+main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,60px)}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{letter-spacing:-1.6px;font-size:32px;margin:4px 0 18px}small{font:12px monospace;letter-spacing:1.6px;color:#74e4cd}
+button,input,.load{font:inherit;background:#152231;border:1px solid #344558;color:inherit;padding:9px 14px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover,.load:hover{border-color:#74e4cd}button[aria-pressed=true],.load{color:#0a2428;background:#74e4cd}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}nav button{font-size:13px}
+section{display:grid;grid-template-columns: minmax(0,1fr) 280px;gap:16px}
+article,aside{background:#111c29;border:1px solid #273849;border-radius:14px;padding:18px;min-width:0}
+svg{display:block;width:100%;height:370px;background:radial-gradient(#26394c 1px,transparent 1px);background-size:16px 16px}
+footer{color:#9eb3c9;font-size:13px;margin:12px 0 0}b{color:#ffb673;font-weight:500}em{color:#74e4cd;font-style:normal}
+input{width:100%;cursor:text}aside button{margin:8px 0 0;width:100%;text-align:left;overflow-wrap:anywhere}
+#nodes{max-height:185px;overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;color:#bed0e1}
+#err{color:#ffb673}#file{position:absolute;width:1px;height:1px;opacity:0}.load:focus-within{outline:2px solid white}
+@media(max-width:760px){section{grid-template-columns:100%}svg{height:245px}nav{overflow-x:auto;flex-wrap:nowrap}nav button{flex:none}h1{font-size:27px}}
+</style>
+<main>
+<header><div><small>UNITY / UGUI</small><h1>Layout Probe</h1></div>
+<label class="load">Open summary.json<input type="file" id="file" accept=".json"></label></header>
+<footer><span id="report"></span><button id="reset">Load examples</button></footer>
+<div role="alert" id="err"></div>
+<nav aria-label="Scenes"></nav>
+<section>
+<article>
+<svg aria-label="Layout geometry"></svg>
+<footer><span>▢ Viewport</span><b>┄ Original</b><em>━ After clipping</em></footer>
+</article>
+<aside><input id="search" type="search" placeholder="Find a node…" aria-label="Find a node">
+<div id="nodes"></div><pre aria-live="polite"></pre></aside>
+</section>
+<footer>Screen pixels · Static bounds only · UNKNOWN means geometry could not be resolved.</footer>
+</main>
+<script type="application/json" id="example">{"cases":[{"counts":{"A":0,"B":0,"C":0,"computed":1,"total":1,"unknown":0},"id":"inside","image":"01.png","nodes":[{"active":true,"alpha":1.0,"band":null,"clipped_polygon":[[40.0,60.0],[60.0,60.0],[60.0,40.0],[40.0,40.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"box","overflow":null,"parent":null,"polygon":[[40.0,60.0],[60.0,60.0],[60.0,40.0],[40.0,40.0]],"status":"computed","uncertain":[]}],"viewport":[100,100]},{"counts":{"A":1,"B":0,"C":0,"computed":1,"total":1,"unknown":0},"id":"overflow","image":"02.png","nodes":[{"active":true,"alpha":1.0,"band":"A","clipped_polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"box","overflow":{"edges":{"bottom":0.0,"left":0.0,"right":15.0,"top":0.0},"max_pixels":15.0,"outside_ratio":0.75,"pronounced":true},"parent":null,"polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"status":"computed","uncertain":[]}],"viewport":[100,100]},{"counts":{"A":0,"B":0,"C":0,"computed":2,"total":2,"unknown":0},"id":"rotation-and-mirror","image":"03.png","nodes":[{"active":true,"alpha":1.0,"band":null,"clipped_polygon":[[70.0,29.999999999999986],[70.00000000000001,70.0],[30.0,70.0],[29.999999999999993,30.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"parent","overflow":null,"parent":null,"polygon":[[70.0,29.999999999999986],[70.00000000000001,70.0],[30.0,70.0],[29.999999999999993,30.0]],"status":"computed","uncertain":[]},{"active":true,"alpha":1.0,"band":null,"clipped_polygon":[[55.0,55.0],[55.0,65.0],[45.0,65.0],[45.0,55.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"child","overflow":null,"parent":"parent","polygon":[[55.0,55.0],[55.0,65.0],[45.0,65.0],[45.0,55.0]],"status":"computed","uncertain":[]}],"viewport":[100,100]},{"counts":{"A":0,"B":0,"C":0,"computed":2,"total":2,"unknown":0},"id":"ancestor-clip","image":"04.png","nodes":[{"active":true,"alpha":1.0,"band":null,"clipped_polygon":[[0.0,100.0],[100.0,100.0],[100.0,0.0],[0.0,0.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"clip","overflow":null,"parent":null,"polygon":[[0.0,100.0],[100.0,100.0],[100.0,0.0],[0.0,0.0]],"status":"computed","uncertain":[]},{"active":true,"alpha":1.0,"band":null,"clipped_polygon":[[95.0,60.0],[100.0,60.0],[100.0,40.0],[95.0,40.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"box","overflow":null,"parent":"clip","polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"status":"computed","uncertain":[]}],"viewport":[100,100]},{"counts":{"A":0,"B":1,"C":0,"computed":1,"total":1,"unknown":0},"id":"runtime-uncertain","image":"05.png","nodes":[{"active":true,"alpha":1.0,"band":"B","clipped_polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"box","overflow":{"edges":{"bottom":0.0,"left":0.0,"right":15.0,"top":0.0},"max_pixels":15.0,"outside_ratio":0.75,"pronounced":true},"parent":null,"polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"status":"computed","uncertain":["runtime_layout"]}],"viewport":[100,100]},{"counts":{"A":0,"B":0,"C":1,"computed":1,"total":1,"unknown":0},"id":"default-hidden","image":"06.png","nodes":[{"active":false,"alpha":1.0,"band":"C","clipped_polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"enabled":true,"expected":false,"fully_clipped":false,"id":"box","overflow":{"edges":{"bottom":0.0,"left":0.0,"right":15.0,"top":0.0},"max_pixels":15.0,"outside_ratio":0.75,"pronounced":true},"parent":null,"polygon":[[95.0,60.0],[115.0,60.0],[115.0,40.0],[95.0,40.0]],"status":"computed","uncertain":[]}],"viewport":[100,100]},{"counts":{"A":0,"B":0,"C":0,"computed":0,"total":1,"unknown":1},"id":"unsupported-canvas","image":"07.png","nodes":[{"id":"box","parent":null,"reason":"canvas: ValueError: unsupported Canvas render mode","status":"UNKNOWN"}],"viewport":[100,100]}],"environment":{"Pillow":"12.3.0","python":"3.12.13","system":"Darwin"},"implementation_sha256":{"demo.py":"cd73df7eb277cefca4964fdb8846bc83697f718ee007ebc1bf4f7e912f0a5b44","geometry.py":"ce13cc6bde3c2971f861288c36aa99ab7c0963d4264c5e39fb0ba60baf039728"},"input_sha256":"3e2825c57df96056b44906eb99a4dcca3254983ce9339bf21c92391b9e6d0232","input_unchanged":true,"limitations":["Synthetic explicit input; no Unity/archive importer","Rectangular bounds, not runtime pixels or confirmed defects","Unknown does not mean pass; no native Unity parity certification"],"parameters":{"tolerance_pixels":4.0},"report_id":"62dda05fa830d393","schema_version":1}</script>
+<script>
+const $ = selector => document.querySelector(selector);
+let report, scene, current;
+function button(root, text, active, action) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.setAttribute('aria-pressed', String(active));
+  b.onclick = action;
+  $(root).append(b);
+}
+const point = p => Array.isArray(p) && p.length===2 && p.every(Number.isFinite);
+const polygon = p => Array.isArray(p) && p.every(point);
+function openReport(r, index=0) {
+  if (r?.schema_version!==1 || !Array.isArray(r.cases) || !r.cases.length ||
+      !r.cases.every(c => typeof c?.id==='string' && (c.viewport===null ||
+        (point(c.viewport) && c.viewport.every(v=>v>0))) && Array.isArray(c.nodes) &&
+        c.nodes.every(n=>typeof n?.id==='string' && (n.status==='UNKNOWN' ||
+          (n.status==='computed' && polygon(n.polygon) && polygon(n.clipped_polygon) &&
+          (!n.overflow || [n.overflow.max_pixels,n.overflow.outside_ratio].every(Number.isFinite)))))))
+    throw Error('Invalid summary');
+  report=r;
+  $('#err').textContent='';
+  $('#report').textContent='REPORT  /  '+r.report_id+'   ·   '+r.cases.length+' scenes';
+  select(r.cases[index]);
+}
+function select(c) {
+  scene=c;
+  current=c.nodes.at(-1);
+  $('nav').replaceChildren();
+  report.cases.forEach(s=>button('nav',s.id,c===s,()=>select(s)));
+  $('#search').value='';
+  draw();
+}
+function path(n) {
+  const names=[], seen=new Set();
+  while(n && !seen.has(n)) {
+    names.unshift(n.id);
+    seen.add(n);
+    n=scene.nodes.find(p=>p.id===n.parent);
+  }
+  return names.join(' / ');
+}
+function draw() {
+  const svg=$('svg'), n=current;
+  svg.replaceChildren();
+  $('#nodes').replaceChildren();
+  const q=$('#search').value.toLowerCase();
+  for(const item of scene.nodes) {
+    if(item.id.toLowerCase().includes(q))
+      button('#nodes',item.id,item===n,()=>{current=item;draw()});
+  }
+  if(!$('#nodes').childElementCount) $('#nodes').textContent='No matching nodes';
+  const [w,h]=scene.viewport||[1,1];
+  let x=0,y=0,X=w,Y=h;
+  for(const item of scene.nodes) if(item.status==='computed')
+    for(const [a,b] of item.polygon) {
+      x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b);
+    }
+  const pad=Math.max(X-x,Y-y)*.08;
+  svg.setAttribute('viewBox',[x-pad,y-pad,X-x+2*pad,Y-y+2*pad].join(' '));
+  function shape(points,color,width,dash='none',fill='none',item=null) {
+    if(!points.length)return;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    for(const [key,value] of Object.entries({points:points.join(' '),stroke:color,fill,
+        'stroke-width':width,'stroke-dasharray':dash,'vector-effect':'non-scaling-stroke'}))
+      p.setAttribute(key,value);
+    if(item){p.style.cursor='pointer';p.onclick=()=>{current=item;draw()}}
+    svg.append(p);
+  }
+  if(scene.viewport)shape([[0,0],[w,0],[w,h],[0,h]],'#93a9bf',1.5);
+  for(const item of scene.nodes) if(item!==n && item.status==='computed')
+    shape(item.polygon,'#627992',1,'none','#829aba18',item);
+  const lines=[scene.viewport?w+' × '+h+' px':'No viewport'];
+  if(n) {
+    lines.push(path(n),'');
+    if(n.status==='UNKNOWN')lines.push('UNKNOWN',String(n.reason));
+    else {
+      shape(n.polygon,'#ffb673',3,'6 4','#ffb67318',n);
+      shape(n.clipped_polygon,'#74e4cd',2,'none','#74e4cd24',n);
+      const o=n.overflow;
+      lines.push(n.fully_clipped?'Fully clipped':o?'Band '+n.band+' · '+o.max_pixels.toFixed(2)+' px':'Within tolerance');
+      if(o)lines.push((100*o.outside_ratio).toFixed(1)+'% outside');
+      if(!n.active || !n.enabled || n.alpha<=.001)lines.push('Hidden / disabled');
+      if(n.expected)lines.push('Expected overflow');
+      if(Array.isArray(n.uncertain))lines.push(...n.uncertain.map(String));
+    }
+  }
+  $('pre').textContent=lines.join('\n');
+}
+function reset(){openReport(JSON.parse($('#example').textContent),1)}
+$('#search').oninput=draw;
+$('#reset').onclick=reset;
+$('#file').onchange=async e=>{
+  try{openReport(JSON.parse(await e.target.files[0].text()))}
+  catch{$('#err').textContent='Cannot load this file. Choose a valid summary.json.'}
+  e.target.value='';
+};
+reset();
+</script>
+</html>

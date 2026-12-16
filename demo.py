@@ -116,6 +116,9 @@ def analyze_case(case, tolerance=4.):
     for identifier in ids:
         resolve(identifier)
     ordered = [results[i] for i in ids]
+    for result in ordered:
+        parent = lookup[result['id']].get('parent')
+        result['parent'] = parent if isinstance(parent, str) else None
     counts = {'total': len(ids), 'computed': sum(r['status'] == 'computed' for r in ordered),
               'unknown': sum(r['status'] == 'UNKNOWN' for r in ordered)}
     bands = Counter(r.get('band') for r in ordered)

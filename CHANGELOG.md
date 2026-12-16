@@ -1,5 +1,9 @@
 # Release fixes
 
+## 0.2.0 · 2026-12-16
+
+Offline scene viewer with node search, selection, ancestry and clipping overlays. Reports include parent IDs. Geometry semantics are unchanged.
+
 ## Presentation update on main — 2026-10-02
 
 Added a worked RectTransform overflow tutorial, a standard-library reuse example, v0.1.1 citation metadata, synthetic feedback form, original social preview and English/Chinese portfolio copy. Geometry, JSON input/report contract, CLI, v0.1.1 tag and release attachments are unchanged. This documentation and presentation update creates no new software release or maintenance commitment.
